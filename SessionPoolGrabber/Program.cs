@@ -21,7 +21,7 @@ namespace SessionPoolGrabber
 
         private static ProxyServer proxyServer;
         private static SessionData[] SessionData = new SessionData[] { };
-        public static string CurDirectory = Directory.GetCurrentDirectory();
+        private static readonly string CurDirectory = Directory.GetCurrentDirectory();
 
         private static string tjDM = "";
         private static string histoM = "";
@@ -91,13 +91,12 @@ namespace SessionPoolGrabber
                         {
                             histoM = (string)osCheckReq[1];
 
-                            var poolData = new List<SessionData>(SessionData)
+                            SessionData = new List<SessionData>(SessionData)
                             {
                                 new SessionData { TjData = tjDM, Histogram = histoM }
-                            };
+                            }.ToArray();
 
-                            SessionData = poolData.ToArray();
-                            File.WriteAllText($@"{CurDirectory}\sessionIds.json", JsonConvert.SerializeObject(poolData, Formatting.Indented));
+                            File.WriteAllText($@"{CurDirectory}\sessionIds.json", JsonConvert.SerializeObject(SessionData, Formatting.Indented));
                             Console.WriteLine($"[{DateTime.Now}]: Successfully added data to Session Pool.");
                         }
 
