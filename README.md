@@ -1,0 +1,1 @@
+This was a basic tool pretty much everyone had to throw together a long time ago for MSP when they rolled out a session pool security feature in which refreshed every few days or so IIRC. This tool had to run for a good while once every few days to be able to get other tools to run properly. MSP has since ritted of this security feature
